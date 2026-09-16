@@ -19,7 +19,7 @@
     "image"
   ],
   "dependencies": {
-    "image-size": "^0.9.1",
+    "image-size": "npm:image-size-next@1.2.2",
     "normalize-path": "^3.0.0"
   },
   "devDependencies": {
