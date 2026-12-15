@@ -1,3 +1,8 @@
+const fs = require('node:fs');
+const http = require('node:http');
+const https = require('node:https');
+const { mock } = require('node:test');
+const { Readable } = require('node:stream');
 const expect = require('expect');
 const posthtml = require('posthtml');
 const imgAutosize = require('..');
@@ -46,16 +51,35 @@ describe('Plugin', () => {
         });
 
 
-        it('should autosize remote PNG', () => {
-            return init(
-                '<img src="http://placehold.it/200x200" width="auto" height="25" alt="hi">' +
-                '<img src="https://placehold.it/121x83" width="auto" height="25" alt="hi">',
-                options
-            ).then(res => {
-                expect(res).toBe(
-                    '<img src="http://placehold.it/200x200" width="25" height="25" alt="hi">' +
-                    '<img src="https://placehold.it/121x83" width="36" height="25" alt="hi">'
-                );
+        context('remote images', () => {
+            afterEach(() => mock.restoreAll());
+
+            function mockResponse(client, stream) {
+                mock.method(client, 'get', (url, respond) => {
+                    respond(stream);
+                    return stream;
+                });
+            }
+
+            it('should autosize HTTP and HTTPS images using their response bodies', () => {
+                mockResponse(http, fs.createReadStream('test/img/200x200.png'));
+                mockResponse(https, fs.createReadStream('test/img/111x52.png'));
+                return init(
+                    '<img src="http://example.test/a.png" width="auto" height="25">' +
+                    '<img src="https://example.test/b.png?v=2" width="auto" height="104">',
+                    options
+                ).then(res => {
+                    expect(res).toBe(
+                        '<img src="http://example.test/a.png" width="25" height="25">' +
+                        '<img src="https://example.test/b.png?v=2" width="222" height="104">'
+                    );
+                });
+            });
+
+            it('should reject invalid image data instead of throwing in a stream callback', () => {
+                mockResponse(http, Readable.from([Buffer.from('not an image')]));
+                return expect(init('<img src="http://example.test/bad.png" width="auto">'))
+                    .rejects.toContain('unsupported file type');
             });
         });
 

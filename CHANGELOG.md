@@ -2,6 +2,16 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+## [0.2.0] - 2026-12-15
+### Changed
+- **Breaking:** require Node.js 22 or newer for `image-size` 2.3.
+
+### Fixed
+- Update `image-size` to address CVE-2025-71330 ([#29](https://github.com/posthtml/posthtml-img-autosize/issues/29)).
+- Reject the processing promise when a remote image cannot be decoded.
+
 ## [0.1.5] - 2020-06-08
 ### Fixed
 - Round `width` and `height` to whole numbers.
