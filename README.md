@@ -1,8 +1,10 @@
-# posthtml-img-autosize [![npm version](https://badge.fury.io/js/posthtml-img-autosize.svg)](http://badge.fury.io/js/posthtml-img-autosize) [![Build Status](https://travis-ci.org/posthtml/posthtml-img-autosize.svg?branch=master)](https://travis-ci.org/posthtml/posthtml-img-autosize)
+# posthtml-img-autosize [![npm version](https://badge.fury.io/js/posthtml-img-autosize.svg)](http://badge.fury.io/js/posthtml-img-autosize) [![Test](https://github.com/posthtml/posthtml-img-autosize/actions/workflows/nodejs.yml/badge.svg)](https://github.com/posthtml/posthtml-img-autosize/actions/workflows/nodejs.yml)
 
 [PostHTML](https://github.com/posthtml/posthtml) plugin that automatically sets `width` and `height` of `<img>`.
 It supports JPG, PNG, GIF, BMP, TIFF, SVG, and WebP.
 It autosizes both local and remote images.
+
+Requires Node.js 22 or newer.
 
 
 ## Usage

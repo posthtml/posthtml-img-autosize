@@ -1,11 +1,18 @@
 {
   "name": "posthtml-img-autosize",
-  "version": "0.1.6",
+  "version": "0.2.0",
   "description": "Auto setting width and height of img tag",
   "author": "Kirill Maltsev <maltsevkirill@gmail.com>",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "index.js",
+    "lib"
+  ],
   "scripts": {
-    "lint": "node_modules/.bin/eslint *.js lib/*.js test/",
+    "lint": "eslint *.js lib/*.js test/",
     "pretest": "npm run lint",
     "test": "nyc mocha --check-leaks"
   },
@@ -19,7 +26,7 @@
     "image"
   ],
   "dependencies": {
-    "image-size": "^0.9.1",
+    "image-size": "^2.3.0",
     "normalize-path": "^3.0.0"
   },
   "devDependencies": {
